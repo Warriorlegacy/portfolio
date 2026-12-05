@@ -6,6 +6,7 @@ export type HeadInput = {
   path: string
   jsonLd?: Record<string, unknown>
   noindex?: boolean
+  video?: { url: string; width: number; height: number; type: string }
 }
 
 function upsertMeta(selector: string, create: () => HTMLMetaElement, value: string) {
@@ -26,7 +27,7 @@ function ensureMeta(attr: 'name' | 'property', key: string) {
     })()
 }
 
-export function applyHead({ title, description, path, jsonLd, noindex }: HeadInput) {
+export function applyHead({ title, description, path, jsonLd, noindex, video }: HeadInput) {
   const url = `${SITE.origin}${path === '/' ? '/' : path}`
 
   document.title = title
@@ -75,6 +76,22 @@ export function applyHead({ title, description, path, jsonLd, noindex }: HeadInp
   ]
   for (const [key, value] of tw) {
     upsertMeta(`meta[name="${key}"]`, ensureMeta('name', key), value)
+  }
+
+  document.head
+    .querySelectorAll<HTMLMetaElement>('meta[property^="og:video"]')
+    .forEach((el) => el.remove())
+  if (video) {
+    const videoMeta: Array<[string, string]> = [
+      ['og:video', video.url],
+      ['og:video:secure_url', video.url],
+      ['og:video:type', video.type],
+      ['og:video:width', String(video.width)],
+      ['og:video:height', String(video.height)],
+    ]
+    for (const [key, value] of videoMeta) {
+      upsertMeta(`meta[property="${key}"]`, ensureMeta('property', key), value)
+    }
   }
 
   const existing = document.head.querySelector<HTMLScriptElement>('script[data-seo-jsonld]')

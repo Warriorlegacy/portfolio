@@ -22,6 +22,7 @@ export default function App() {
       path: head.path,
       jsonLd: head.jsonLd,
       noindex: head.noindex,
+      video: head.video,
     })
   }, [path])
 

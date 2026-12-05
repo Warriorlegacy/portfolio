@@ -5,6 +5,7 @@ import {
   PROJECTS,
   SITE,
   WORKERS_D1_COUNT,
+  projectStatus,
 } from '../data/projects.js'
 import DepthField from '../components/DepthField'
 import Portrait from '../components/Portrait'
@@ -13,15 +14,15 @@ import { ArrowRight, ArrowUpRight } from '../components/Icons'
 import { ExternalLink, Link } from '../lib/router'
 
 const HOME_PICKS = [
+  'omnigtm',
+  'gtm-autopilot-os',
   'upi-smart-collect',
   'signhify',
   'veripay',
-  'signhify-ai',
-  'auditmind-ai',
   'quoteflow',
   'hireflow-lite',
   'gymflow',
-  'autoreels-ai',
+  'auditmind-ai',
 ]
 
 const selected = HOME_PICKS.map((slug) => PROJECTS.find((p) => p.slug === slug)).filter(
@@ -100,7 +101,7 @@ export default function Home() {
                   <span className="card__tech">{project.tech.slice(0, 3).join(' · ')}</span>
                   <span className="card__live">
                     {project.live ? <i aria-hidden="true" /> : null}
-                    {project.live ? 'Live' : 'Source'}
+                    {projectStatus(project)}
                   </span>
                 </div>
               </Link>
@@ -179,9 +180,75 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" id="showcase">
+        <div className="shell">
+          <SectionHead
+            index="03"
+            title="All projects in one reel"
+            meta="9:16 · 23 seconds · ₹0/month"
+          />
+          <div className="showcase">
+            <div className="showcase__intro reveal">
+              <p>
+                A 23-second vertical tour of the live estate: the five Bharat platforms above, the
+                15-game Signhify Arcade, Toolwright&rsquo;s 51 AI tools and both hubs, running at
+                ₹0/month on Cloudflare. The reel opens on the ₹0 server bill, cascades through
+                VeriPay, KisanPulse, VakilStack, BharatStack and PlacementForge, fills the screen
+                with the Arcade grid, then lands on Toolwright and the hubs.
+              </p>
+              <p>
+                Every project in it is live. Open the Arcade hub to play, Toolwright to use the
+                tools, or download the reel and post it as-is.
+              </p>
+              <div className="hero__actions">
+                <ExternalLink
+                  href="https://signhify-arcade.rajpiyush092.workers.dev"
+                  className="btn btn--primary"
+                >
+                  Signhify Arcade — 15 games
+                  <ArrowUpRight />
+                </ExternalLink>
+                <ExternalLink
+                  href="https://toolwright.piyushrajsingh092.workers.dev"
+                  className="btn btn--ghost"
+                >
+                  Toolwright — 51 AI tools
+                  <ArrowUpRight />
+                </ExternalLink>
+                <a
+                  href="/videos/signhify-all-projects-brag.mp4"
+                  download="Signhify-All-Projects-9x16-Brag.mp4"
+                  className="btn btn--ghost"
+                >
+                  Download 9:16 MP4
+                </a>
+              </div>
+            </div>
+            <figure className="reveal">
+              <div className="showcase__frame">
+                <video
+                  src="/videos/signhify-all-projects-brag.mp4"
+                  poster="/videos/signhify-all-projects-brag-poster.jpg"
+                  width={1080}
+                  height={1920}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label="Signhify all-projects showcase — 5 SaaS, 15 games, 51 AI tools, 23 seconds"
+                  className="showcase__video"
+                />
+              </div>
+              <figcaption>
+                5 SaaS · 15 games · 51 AI tools — ₹0/month. Type less. Signhify everything.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="shell">
-          <SectionHead index="03" title="What I work on" meta="Four disciplines" />
+          <SectionHead index="04" title="What I work on" meta="Four disciplines" />
           <div className="capabilities">
             {CAPABILITIES.map((item) => (
               <div className="capability reveal" key={item.title}>
@@ -195,7 +262,7 @@ export default function Home() {
 
       <section className="section" id="about">
         <div className="shell">
-          <SectionHead index="04" title="About" meta="Engineer and product builder" />
+          <SectionHead index="05" title="About" meta="Engineer and product builder" />
           <div className="about">
             <div className="reveal">
               <p>
@@ -232,7 +299,7 @@ export default function Home() {
 
       <section className="section">
         <div className="shell">
-          <SectionHead index="05" title="Contact" meta="Open to work" />
+          <SectionHead index="06" title="Contact" meta="Open to work" />
           <div className="contact">
             <div>
               <h2>Have an interesting idea? Let us build it</h2>

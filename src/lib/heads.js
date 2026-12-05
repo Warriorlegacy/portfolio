@@ -8,6 +8,7 @@ import { PROJECTS, SITE } from '../data/projects.js'
  * @property {string} path
  * @property {Record<string, unknown>} [jsonLd]
  * @property {boolean} [noindex]
+ * @property {{url: string, width: number, height: number, type: string}} [video]
  */
 
 /**
@@ -41,12 +42,20 @@ const person = {
   ],
 }
 
+const showcaseVideo = {
+  url: `${ORIGIN}/videos/signhify-all-projects-brag.mp4`,
+  width: 1080,
+  height: 1920,
+  type: 'video/mp4',
+}
+
 /** @type {Head} */
 export const HOME_HEAD = {
   path: '/',
   title: 'Piyush Raj Singh — AI systems engineer and product builder',
   description:
     `Portfolio of Piyush Raj Singh: ${PROJECTS.length} shipped projects across AI systems, SaaS, fintech and edtech, verified with tests against the deployed build.`,
+  video: showcaseVideo,
   jsonLd: {
     '@context': 'https://schema.org',
     '@graph': [
@@ -57,6 +66,19 @@ export const HOME_HEAD = {
         url: `${ORIGIN}/`,
         about: { '@type': 'Person', name: SITE.name },
         mainEntity: person,
+      },
+      {
+        '@type': 'VideoObject',
+        name: 'Signhify — All Projects Showcase (9:16)',
+        description:
+          '23-second vertical tour: 5 Bharat SaaS, 15 Signhify Arcade games, Toolwright 51 AI tools — all live at ₹0/month on Cloudflare.',
+        thumbnailUrl: `${ORIGIN}/videos/signhify-all-projects-brag-poster.jpg`,
+        contentUrl: showcaseVideo.url,
+        encodingFormat: 'video/mp4',
+        width: showcaseVideo.width,
+        height: showcaseVideo.height,
+        duration: 'PT24S',
+        uploadDate: '2026-12-06',
       },
     ],
   },

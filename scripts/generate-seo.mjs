@@ -51,6 +51,16 @@ function headHtml(head) {
     `<meta name="twitter:image" content="${origin}/og-image.png" />`,
   ]
 
+  if (head.video) {
+    tags.push(
+      `<meta property="og:video" content="${esc(head.video.url)}" />`,
+      `<meta property="og:video:secure_url" content="${esc(head.video.url)}" />`,
+      `<meta property="og:video:type" content="${esc(head.video.type)}" />`,
+      `<meta property="og:video:width" content="${head.video.width}" />`,
+      `<meta property="og:video:height" content="${head.video.height}" />`,
+    )
+  }
+
   if (head.jsonLd) {
     tags.push(
       `<script type="application/ld+json">${JSON.stringify(head.jsonLd)}</script>`,
@@ -160,6 +170,12 @@ const llms = `# ${SITE.name}
 - [About](${origin}/about): how the work is built
 
 ${grouped.join('\n\n')}
+
+## Showcase reel
+
+- Video (9:16, 1080×1920, 23.5s): ${origin}/videos/signhify-all-projects-brag.mp4
+- Poster: ${origin}/videos/signhify-all-projects-brag-poster.jpg
+- Covers: 5 Bharat platforms, Signhify Arcade (https://signhify-arcade.rajpiyush092.workers.dev, 15 games), Toolwright (https://toolwright.piyushrajsingh092.workers.dev, 51 AI tools), and the Master hub (https://billion-dollar-os.rajpiyush092.workers.dev)
 
 ## Contact
 
