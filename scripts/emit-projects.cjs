@@ -11,7 +11,7 @@ export const SITE = {
   origin: 'https://piyush-portfolio-ebon.vercel.app',
   description:
     'Portfolio of Piyush Raj Singh, AI systems engineer and full-stack product builder. ' +
-    'Forty-five shipped projects across AI systems, SaaS, fintech, edtech and marketing technology.',
+    'Shipped projects across AI systems, SaaS, fintech, edtech and marketing technology.',
   github: 'https://github.com/Warriorlegacy',
   linkedin: 'https://www.linkedin.com/in/piyushraj-singh',
   signhify: 'https://signhify.dpdns.org',

@@ -1,4 +1,4 @@
-import { PROJECTS, getProject } from '../data/projects.js'
+import { PROJECTS, getProject, projectStatus } from '../data/projects.js'
 import { ArrowLeft, ArrowUpRight } from '../components/Icons'
 import { ExternalLink, Link } from '../lib/router'
 
@@ -124,7 +124,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 </div>
                 <div>
                   <dt>Status</dt>
-                  <dd>{project.live ? 'Live' : 'Built'}</dd>
+                  <dd>{projectStatus(project)}</dd>
                 </div>
               </dl>
             </div>

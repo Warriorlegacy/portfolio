@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FILTERS, PROJECTS } from '../data/projects.js'
+import { FILTERS, PROJECTS, projectStatus } from '../data/projects.js'
 import { SectionHead } from '../components/SectionHead'
 import { Link } from '../lib/router'
 
@@ -111,7 +111,7 @@ export default function Work() {
                     </span>
                     <span className="card__live">
                       {project.live ? <i aria-hidden="true" /> : null}
-                      {project.live ? 'Live' : 'Source'}
+                      {projectStatus(project)}
                     </span>
                   </div>
                 </Link>

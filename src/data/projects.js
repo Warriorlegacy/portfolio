@@ -30,7 +30,326 @@ export const FILTERS = [
 
 /** @type {Array<{slug:string,name:string,group:string,category:string,tagline:string,summary:string,tech:string[],live:string|null,repo:string|null,apk?:string,bharat?:boolean,featured:boolean,order:number,metrics:{label:string,value:string}[],enforced:string[]}>} */
 export const PROJECTS = [
+    {
+    "slug": "omnigtm",
+    "name": "OmniGTM",
+    "group": "marketing",
+    "category": "Marketing",
+    "tagline": "Autonomous GTM at $0",
+    "summary": "An open-source go-to-market OS that harvests public ATS boards, scores the shortlist through a free-tier LLM failover chain, writes compliant outreach and turns any clip into a 60 FPS scroll-scrubbed preview.",
+    "tech": ["Next.js","TypeScript","FFmpeg","MCP","Postgres"],
+    "live": "https://signhify-omnigtm-landing.vercel.app",
+    "repo": "https://github.com/Warriorlegacy/signhify-omnigtm",
+    "featured": true,
+    "order": 0,
+    "metrics": [
+      {
+        "label": "ATS roles harvested",
+        "value": "40"
+      },
+      {
+        "label": "Eval gate",
+        "value": "7/7"
+      },
+      {
+        "label": "Preview frames",
+        "value": "480"
+      },
+      {
+        "label": "LLM providers",
+        "value": "8"
+      }
+    ],
+    "enforced": [
+      "Provider routing moves to the next provider on failure — Groq, OpenRouter, Gemini, Cerebras, NIM, Mistral, Ollama, custom — instead of dropping straight to a static answer.",
+      "The eval gate is seven deterministic dimensions that run with no network and no credentials, so a change can be scored without an API key.",
+      "Outreach is repaired by deterministic compliance rules and STOP handling rather than prompt wording alone.",
+      "The 60 FPS preview is FFmpeg-rendered WebP frames scrubbed on canvas: 480 frames in a 2.34 MB bundle, no WebGL dependency.",
+      "One of the five MCP tools refuses to run without explicit confirmation."
+    ]
+  },
   {
+    "slug": "gtm-autopilot-os",
+    "name": "GTM Autopilot OS",
+    "group": "marketing",
+    "category": "Marketing",
+    "tagline": "Approval-gated content autopilot",
+    "summary": "Give it a product URL and it drafts a cited ICP, a topic calendar and content packs, with a fact-check gate that blocks any pack containing a contradicted claim or scoring below the floor.",
+    "tech": ["Next.js","React 19","TypeScript","Vitest","Groq","Gemini"],
+    "live": "https://signhify-gtm-autopilot-os.vercel.app",
+    "repo": "https://github.com/Warriorlegacy/signhify-gtm-autopilot-os",
+    "featured": true,
+    "order": 1,
+    "metrics": [
+      {
+        "label": "Quality floor",
+        "value": "70/100"
+      },
+      {
+        "label": "Daily model cap",
+        "value": "500"
+      },
+      {
+        "label": "Golden packs",
+        "value": "4"
+      }
+    ],
+    "enforced": [
+      "A pack with a contradicted claim or a score below 70 cannot be approved; the verdict is decided in one function rather than by whoever is publishing.",
+      "Every model response names the provider that actually produced it, so a fallback is visible instead of silent.",
+      "A per-day guardrail stops real-model calls once the budget is spent and serves the labelled deterministic baseline instead.",
+      "Topic candidates are deduped against the profile’s stored topics, so the calendar cannot repeat itself by accident.",
+      "Pages that expose little readable text are flagged as thin extraction rather than filled in with invented facts."
+    ]
+  },
+  {
+    "slug": "clienthunter",
+    "name": "ClientHunter",
+    "group": "marketing",
+    "category": "Marketing",
+    "tagline": "Client acquisition with suppression built in",
+    "summary": "An autonomous client-acquisition workspace: it scans public feeds for founders asking for a developer, scores the leads, then runs email campaigns with unsubscribe and suppression enforced at send time.",
+    "tech": ["TanStack Start","React 19","Bun","bun:sqlite","TypeScript"],
+    "live": null,
+    "repo": null,
+    "featured": true,
+    "order": 2,
+    "metrics": [
+      {
+        "label": "Default mode",
+        "value": "Sandbox"
+      },
+      {
+        "label": "Storage",
+        "value": "SQLite WAL"
+      }
+    ],
+    "enforced": [
+      "With no keys configured, agents run in sandbox mode and write sandbox: provider ids, so nothing can leave the machine by accident.",
+      "The suppression table is checked at every send, and an unsubscribe reply suppresses that sender permanently.",
+      "Real sends carry a CAN-SPAM footer plus List-Unsubscribe and List-Unsubscribe-Post headers, and there is a one-click unsubscribe page.",
+      "Leads are deduped by domain before qualification, so one company is not worked twice.",
+      "Server-only modules carry a .server.ts suffix and are externalised from the bundle, so engine code never ships to the browser."
+    ]
+  },
+  {
+    "slug": "career-autopilot",
+    "name": "Career Autopilot",
+    "group": "ai",
+    "category": "AI",
+    "tagline": "Job search with a zero-fabrication gate",
+    "summary": "A local-first job-search OS: discovers public ATS listings, scores fit against a 100-point rubric, compiles ATS-friendly resumes and pre-fills applications — and refuses to write a claim that is not in the verified profile.",
+    "tech": ["Python","DuckDB","SQLite WAL","Playwright","FastAPI"],
+    "live": null,
+    "repo": null,
+    "featured": true,
+    "order": 3,
+    "metrics": [
+      {
+        "label": "Default mode",
+        "value": "DRAFT_ONLY"
+      },
+      {
+        "label": "Scoring",
+        "value": "100-point rubric"
+      },
+      {
+        "label": "Discovery",
+        "value": "Public JSON only"
+      }
+    ],
+    "enforced": [
+      "FactGuard checks every generated statement against the verified profile by exact match before a resume or cover letter can be written to disk.",
+      "The system defaults to DRAFT_ONLY with dry_run enabled; live submission needs explicit human approval, and each attempt leaves a screenshot.",
+      "Listings come only from public documented JSON endpoints — no CAPTCHA solving, no residential proxies, no scraping bots.",
+      "The URL canonicalizer strips tracking parameters before a listing is stored, so the same role is not counted twice.",
+      "Fit scoring is a published rubric with a DuckDB exclusion pass in front of the model, so a rejection can be explained."
+    ]
+  },
+  {
+    "slug": "combo-os",
+    "name": "Combo OS",
+    "group": "devtools",
+    "category": "Developer tools",
+    "tagline": "A whole web estate on the free tier",
+    "summary": "A monorepo that runs an entire web estate on Cloudflare’s free plan: a unified platform, a curated 504+ tool directory, a multi-model AI gateway and ten production builds on Pages, Workers, D1 and R2.",
+    "tech": ["Cloudflare Pages","Workers","D1","R2","Hono","TypeScript"],
+    "live": null,
+    "repo": null,
+    "featured": false,
+    "order": 4,
+    "metrics": [
+      {
+        "label": "Edge tests",
+        "value": "73/73"
+      },
+      {
+        "label": "Builds",
+        "value": "10"
+      },
+      {
+        "label": "Directory tools",
+        "value": "504+"
+      }
+    ],
+    "enforced": [
+      "The edge suite runs against the deployed worker, 73 checks covering routes, storage and the AI gateway.",
+      "The budget is a hard ceiling: Pages, Workers, D1, R2 and the AI tiers are all inside the free plan, with no egress bill.",
+      "The gateway routes across free provider tiers behind one endpoint and falls back to Workers AI when a provider is out.",
+      "The directory is curated in the repository rather than scraped at request time."
+    ]
+  },
+  {
+    "slug": "viral-reel-studio",
+    "name": "Viral Reel Studio",
+    "group": "marketing",
+    "category": "Marketing",
+    "tagline": "Spec-driven documentary reels",
+    "summary": "A HyperFrames production workspace for 9:16 documentary reels: a written spec fixes the art direction and the timing, and every scene is a coded HTML timeline rather than an edited video.",
+    "tech": ["HyperFrames","HTML/CSS","GSAP","FFmpeg"],
+    "live": null,
+    "repo": null,
+    "featured": false,
+    "order": 5,
+    "metrics": [
+      {
+        "label": "Frame",
+        "value": "1080×1920 @30"
+      },
+      {
+        "label": "Render",
+        "value": "9.6 MB MP4"
+      },
+      {
+        "label": "Timing",
+        "value": "70 BPM locked"
+      }
+    ],
+    "enforced": [
+      "The spec fixes the fold crease at two thirds and exactly seven punch holes, and the rendered frames are checked against it.",
+      "Banned elements are written down before production, so a forbidden face or a synth riser cannot slip in at review time.",
+      "Scenes are code, which makes a revision a diff instead of a re-edit.",
+      "Audio targets are stated as numbers: -14 LUFS integrated, true peak at or below -1 dBTP, ducking on speech onset."
+    ]
+  },
+  {
+    "slug": "reel-studio-kit",
+    "name": "Reel Studio Kit",
+    "group": "devtools",
+    "category": "Developer tools",
+    "tagline": "One-line vertical reel workflow",
+    "summary": "A free Claude Code folder that turns one line of idea into a finished vertical reel: script, voice, word-synced captions, scenes, render and a frame self-check before anything is shown.",
+    "tech": ["Node.js","Remotion","Whisper","FFmpeg","TypeScript"],
+    "live": null,
+    "repo": "https://github.com/Warriorlegacy/reel-studio-kit",
+    "featured": false,
+    "order": 6,
+    "metrics": [
+      {
+        "label": "Licence",
+        "value": "MIT"
+      },
+      {
+        "label": "Captions",
+        "value": "Word-synced"
+      },
+      {
+        "label": "Hook window",
+        "value": "3 s"
+      }
+    ],
+    "enforced": [
+      "Captions align to every word through local Whisper, so the audio is never uploaded to a captioning service.",
+      "The render self-checks its own frames with Instagram’s no-go zones drawn on, measuring overflow, safe-zone breaches, overlaps and empty scenes.",
+      "Pacing rules are built in: hook inside three seconds, a new scene every four to eight seconds, something moving every two, under sixty.",
+      "The demo renders with no API key, using a placeholder hum instead of a voice, so the pipeline can be inspected before paying for anything."
+    ]
+  },
+  {
+    "slug": "autoshorts",
+    "name": "AutoShorts",
+    "group": "ai",
+    "category": "AI",
+    "tagline": "Generate, render and schedule shorts",
+    "summary": "A full-stack short-form video application: Gemini writes the script, Remotion renders it, and a queue schedules the result to YouTube Shorts and Instagram Reels while tracking performance.",
+    "tech": ["React 18","Remotion","Gemini","Express","SQLite"],
+    "live": null,
+    "repo": "https://github.com/Warriorlegacy/Autoshorts",
+    "featured": false,
+    "order": 7,
+    "metrics": [],
+    "enforced": [
+      "Renders run through Remotion compositions, so a video is reproducible from code rather than a saved project file.",
+      "Accounts are protected with hashed passwords and JWT sessions on the Express API.",
+      "Scheduling and analytics share one video record, so a published clip keeps its performance history."
+    ]
+  },
+  {
+    "slug": "devutils-store",
+    "name": "DevUtils",
+    "group": "devtools",
+    "category": "Developer tools",
+    "tagline": "Three developer CLIs, one storefront",
+    "summary": "A launch-ready store for three small developer tools — a changelog generator, a git history secret cleaner and a conventional commit helper — sold individually or as a bundle.",
+    "tech": ["Node.js","CLI","GitHub Pages"],
+    "live": null,
+    "repo": "https://github.com/Warriorlegacy/devutils-store",
+    "featured": false,
+    "order": 8,
+    "metrics": [
+      {
+        "label": "Products",
+        "value": "3"
+      },
+      {
+        "label": "Individual",
+        "value": "$7–$9"
+      },
+      {
+        "label": "Bundle",
+        "value": "$19"
+      }
+    ],
+    "enforced": [
+      "Each tool is a standalone CLI with no service behind it, so a buyer is not dependent on anyone’s server.",
+      "The git cleaner rewrites history rather than only the working tree, which is the part a plain delete misses.",
+      "The storefront is static and hosted for free, so the only running cost is the payment processor’s cut."
+    ]
+  },
+  {
+    "slug": "vengeance",
+    "name": "Vengeance",
+    "group": "devtools",
+    "category": "Developer tools",
+    "tagline": "Scope-guarded recon and self-audit",
+    "summary": "A Windows recon and self-audit CLI for systems you own or are authorised to test: it refuses any target not declared in its scope file, writes evidence artifacts, and grades your own machine’s SMB, Defender and firewall posture.",
+    "tech": ["Python","nmap","hashcat","Playwright","PowerShell"],
+    "live": null,
+    "repo": null,
+    "featured": false,
+    "order": 9,
+    "metrics": [
+      {
+        "label": "Refusal exit",
+        "value": "2"
+      },
+      {
+        "label": "Artifacts",
+        "value": "JSON / MD / CSV"
+      },
+      {
+        "label": "Self-audit",
+        "value": "Read-only"
+      }
+    ],
+    "enforced": [
+      "Any host, handle, email or number not declared in config.yaml stops with SCOPE REFUSAL and exit code 2 before a network call, and no flag overrides it.",
+      "Self-audit inspects, ranks and writes a report; it changes nothing, and every finding carries its evidence and the exact fix.",
+      "Secret-shaped environment variables are reported by name only — values are never printed into a report.",
+      "The toolset contains no phishing pages, no captcha handling and no account attacks; wherever a human decision is needed, the automated path stops."
+    ]
+  },
+{
     "slug": "veripay",
     "name": "VeriPay",
     "group": "fintech",
@@ -43,7 +362,7 @@ export const PROJECTS = [
     "apk": "https://veripay-os.rajpiyush092.workers.dev/VeriPay-v1.0.0-android.apk",
     "bharat": true,
     "featured": true,
-    "order": 0,
+    "order": 10,
     "metrics": [
       {
         "label": "Statutory clock",
@@ -79,7 +398,7 @@ export const PROJECTS = [
     "apk": "https://kisanpulse-os.rajpiyush092.workers.dev/KisanPulse-v1.0.0-android.apk",
     "bharat": true,
     "featured": true,
-    "order": 1,
+    "order": 11,
     "metrics": [
       {
         "label": "Mandi radius",
@@ -115,7 +434,7 @@ export const PROJECTS = [
     "apk": "https://vakilstack-os.rajpiyush092.workers.dev/VakilStack-v1.0.0-android.apk",
     "bharat": true,
     "featured": true,
-    "order": 2,
+    "order": 12,
     "metrics": [
       {
         "label": "Contract uploads",
@@ -151,7 +470,7 @@ export const PROJECTS = [
     "apk": "https://bharatstack-os.rajpiyush092.workers.dev/BharatStack-v1.0.0-android.apk",
     "bharat": true,
     "featured": false,
-    "order": 3,
+    "order": 13,
     "metrics": [
       {
         "label": "Commission",
@@ -187,7 +506,7 @@ export const PROJECTS = [
     "apk": "https://placementforge-os.rajpiyush092.workers.dev/PlacementForge-v1.0.0-android.apk",
     "bharat": true,
     "featured": false,
-    "order": 4,
+    "order": 14,
     "metrics": [
       {
         "label": "ATS score",
@@ -223,7 +542,7 @@ export const PROJECTS = [
     "apk": "https://billion-dollar-os.rajpiyush092.workers.dev/BharatOS-v1.0.0-android.apk",
     "bharat": true,
     "featured": false,
-    "order": 5,
+    "order": 15,
     "metrics": [
       {
         "label": "Platforms",
@@ -262,7 +581,7 @@ export const PROJECTS = [
     "live": "https://upi-smart-collect-309944.freebuff.site",
     "repo": null,
     "featured": true,
-    "order": 6,
+    "order": 16,
     "metrics": [
       {
         "label": "Unit tests",
@@ -305,7 +624,7 @@ export const PROJECTS = [
     "live": "https://signhify.dpdns.org",
     "repo": null,
     "featured": true,
-    "order": 7,
+    "order": 17,
     "metrics": [
       {
         "label": "Presets",
@@ -343,7 +662,7 @@ export const PROJECTS = [
     "live": "https://hireflow-lite.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 8,
+    "order": 18,
     "metrics": [
       {
         "label": "Smoke tests",
@@ -383,7 +702,7 @@ export const PROJECTS = [
     "live": "https://appointmentflow.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 9,
+    "order": 19,
     "metrics": [
       {
         "label": "Tests",
@@ -423,7 +742,7 @@ export const PROJECTS = [
     "live": "https://localrank-studio.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 10,
+    "order": 20,
     "metrics": [
       {
         "label": "Unit tests",
@@ -463,7 +782,7 @@ export const PROJECTS = [
     "live": "https://quoteflow.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 11,
+    "order": 21,
     "metrics": [
       {
         "label": "Unit tests",
@@ -503,7 +822,7 @@ export const PROJECTS = [
     "live": "https://docudesk.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 12,
+    "order": 22,
     "metrics": [
       {
         "label": "Deploy",
@@ -540,7 +859,7 @@ export const PROJECTS = [
     "live": "https://creativeops.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 13,
+    "order": 23,
     "metrics": [
       {
         "label": "Deploy",
@@ -577,7 +896,7 @@ export const PROJECTS = [
     "live": "https://coachingos.rajpiyush092.workers.dev",
     "repo": null,
     "featured": true,
-    "order": 14,
+    "order": 24,
     "metrics": [
       {
         "label": "Tenancy",
@@ -612,7 +931,7 @@ export const PROJECTS = [
     "live": null,
     "repo": null,
     "featured": true,
-    "order": 15,
+    "order": 25,
     "metrics": [
       {
         "label": "Coverage",
@@ -649,7 +968,7 @@ export const PROJECTS = [
     "live": "https://auditmind-ai-red.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 16,
+    "order": 26,
     "metrics": [],
     "enforced": []
   },
@@ -669,7 +988,7 @@ export const PROJECTS = [
     "live": "https://contractsentinel-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 17,
+    "order": 27,
     "metrics": [],
     "enforced": []
   },
@@ -689,7 +1008,7 @@ export const PROJECTS = [
     "live": "https://codevortex-sre.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 18,
+    "order": 28,
     "metrics": [],
     "enforced": []
   },
@@ -709,7 +1028,7 @@ export const PROJECTS = [
     "live": "https://synthmed-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 19,
+    "order": 29,
     "metrics": [],
     "enforced": []
   },
@@ -729,7 +1048,7 @@ export const PROJECTS = [
     "live": "https://adgenesis-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 20,
+    "order": 30,
     "metrics": [],
     "enforced": []
   },
@@ -749,7 +1068,7 @@ export const PROJECTS = [
     "live": "https://tenderbot-global.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 21,
+    "order": 31,
     "metrics": [],
     "enforced": []
   },
@@ -769,7 +1088,7 @@ export const PROJECTS = [
     "live": "https://qualicheck-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 22,
+    "order": 32,
     "metrics": [],
     "enforced": []
   },
@@ -789,7 +1108,7 @@ export const PROJECTS = [
     "live": "https://talentpulse-ai-nine.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 23,
+    "order": 33,
     "metrics": [],
     "enforced": []
   },
@@ -809,7 +1128,7 @@ export const PROJECTS = [
     "live": "https://datalightning-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 24,
+    "order": 34,
     "metrics": [],
     "enforced": []
   },
@@ -829,7 +1148,7 @@ export const PROJECTS = [
     "live": "https://hyperlocalize-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 25,
+    "order": 35,
     "metrics": [],
     "enforced": []
   },
@@ -852,7 +1171,7 @@ export const PROJECTS = [
     "live": "https://signhify-ai-web.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 26,
+    "order": 36,
     "metrics": [],
     "enforced": []
   },
@@ -872,7 +1191,7 @@ export const PROJECTS = [
     "live": "https://nexusvipexch.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 27,
+    "order": 37,
     "metrics": [],
     "enforced": []
   },
@@ -891,7 +1210,7 @@ export const PROJECTS = [
     "live": null,
     "repo": null,
     "featured": false,
-    "order": 28,
+    "order": 38,
     "metrics": [],
     "enforced": []
   },
@@ -911,7 +1230,7 @@ export const PROJECTS = [
     "live": "https://gymflow-saas.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 29,
+    "order": 39,
     "metrics": [],
     "enforced": []
   },
@@ -931,7 +1250,7 @@ export const PROJECTS = [
     "live": "https://autoreels-ai.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 30,
+    "order": 40,
     "metrics": [],
     "enforced": []
   },
@@ -950,7 +1269,7 @@ export const PROJECTS = [
     "live": "https://gigmind-gamma.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 31,
+    "order": 41,
     "metrics": [],
     "enforced": []
   },
@@ -969,7 +1288,7 @@ export const PROJECTS = [
     "live": "https://tuitiontrack-app.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 32,
+    "order": 42,
     "metrics": [],
     "enforced": []
   },
@@ -988,7 +1307,7 @@ export const PROJECTS = [
     "live": "https://signhify-crm.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 33,
+    "order": 43,
     "metrics": [],
     "enforced": []
   },
@@ -1007,7 +1326,7 @@ export const PROJECTS = [
     "live": "https://vibe-coding-platform-neon-kappa.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 34,
+    "order": 44,
     "metrics": [],
     "enforced": []
   },
@@ -1025,7 +1344,7 @@ export const PROJECTS = [
     "live": "https://sewarthpathsansthanam.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 35,
+    "order": 45,
     "metrics": [],
     "enforced": []
   },
@@ -1044,7 +1363,7 @@ export const PROJECTS = [
     "live": "https://jmd-online-book.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 36,
+    "order": 46,
     "metrics": [],
     "enforced": []
   },
@@ -1062,7 +1381,7 @@ export const PROJECTS = [
     "live": "https://gplesports.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 37,
+    "order": 47,
     "metrics": [],
     "enforced": []
   },
@@ -1079,7 +1398,7 @@ export const PROJECTS = [
     "live": "https://rahul-silk.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 38,
+    "order": 48,
     "metrics": [],
     "enforced": []
   },
@@ -1097,7 +1416,7 @@ export const PROJECTS = [
     "live": "https://vip-free-tennis-page.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 39,
+    "order": 49,
     "metrics": [],
     "enforced": []
   },
@@ -1116,7 +1435,7 @@ export const PROJECTS = [
     "live": null,
     "repo": null,
     "featured": false,
-    "order": 40,
+    "order": 50,
     "metrics": [],
     "enforced": []
   },
@@ -1135,7 +1454,7 @@ export const PROJECTS = [
     "live": null,
     "repo": null,
     "featured": false,
-    "order": 41,
+    "order": 51,
     "metrics": [],
     "enforced": []
   },
@@ -1154,7 +1473,7 @@ export const PROJECTS = [
     "live": null,
     "repo": null,
     "featured": false,
-    "order": 42,
+    "order": 52,
     "metrics": [],
     "enforced": []
   },
@@ -1174,7 +1493,7 @@ export const PROJECTS = [
     "live": "https://adshield-india.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 43,
+    "order": 53,
     "metrics": [],
     "enforced": []
   },
@@ -1194,7 +1513,7 @@ export const PROJECTS = [
     "live": "https://autotube-signhify.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 44,
+    "order": 54,
     "metrics": [],
     "enforced": []
   },
@@ -1212,7 +1531,7 @@ export const PROJECTS = [
     "live": "https://cricket-king-rahul.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 45,
+    "order": 55,
     "metrics": [],
     "enforced": []
   },
@@ -1230,7 +1549,7 @@ export const PROJECTS = [
     "live": "https://hari-cricket.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 46,
+    "order": 56,
     "metrics": [],
     "enforced": []
   },
@@ -1248,7 +1567,7 @@ export const PROJECTS = [
     "live": "https://tennis-king-jackpot.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 47,
+    "order": 57,
     "metrics": [],
     "enforced": []
   },
@@ -1268,7 +1587,7 @@ export const PROJECTS = [
     "live": "https://examastra.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 48,
+    "order": 58,
     "metrics": [],
     "enforced": []
   },
@@ -1289,7 +1608,7 @@ export const PROJECTS = [
     "live": null,
     "repo": "https://github.com/Warriorlegacy/Autogram",
     "featured": false,
-    "order": 49,
+    "order": 59,
     "metrics": [],
     "enforced": []
   },
@@ -1308,7 +1627,7 @@ export const PROJECTS = [
     "live": "https://signhify-cli.vercel.app",
     "repo": null,
     "featured": false,
-    "order": 50,
+    "order": 60,
     "metrics": [],
     "enforced": []
   },
@@ -1327,7 +1646,7 @@ export const PROJECTS = [
     "live": null,
     "repo": "https://github.com/Warriorlegacy/signhify-showcase",
     "featured": false,
-    "order": 51,
+    "order": 61,
     "metrics": [],
     "enforced": []
   },
@@ -1346,7 +1665,7 @@ export const PROJECTS = [
     "live": null,
     "repo": "https://github.com/Warriorlegacy/dxfvec",
     "featured": false,
-    "order": 52,
+    "order": 62,
     "metrics": [],
     "enforced": []
   }
@@ -1370,6 +1689,18 @@ export const BHARAT_HUB = PROJECTS.find((p) => p.slug === 'bharat-os-hub')
 /** @param {string} slug */
 export function getProject(slug) {
   return PROJECTS.find((p) => p.slug === slug)
+}
+
+/**
+ * The strongest public evidence a project has, so a card never calls a
+ * repository-only build "Live".
+ * @param {{live:string|null,repo:string|null}} project
+ * @returns {'Live'|'Source'|'Built'}
+ */
+export function projectStatus(project) {
+  if (project.live) return 'Live'
+  if (project.repo) return 'Source'
+  return 'Built'
 }
 
 /** @param {string} group */
